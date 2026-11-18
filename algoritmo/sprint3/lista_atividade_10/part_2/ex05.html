@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercicio 05</title>
+</head>
+
+<body>
+    <h1>5. Cadastro de Usuários do Sistema</h1>
+
+    <label for="ipt_nome">Nome: </label>
+    <input type="text" id="ipt_nome"> <br>
+
+    <label for="ipt_idade">Idade: </label>
+    <input type="text" id="ipt_idade"> <br>
+
+    <label for="ipt_cargo">Cargo: </label>
+    <input type="text" id="ipt_cargo"> <br>
+
+    <button onclick="cadastrar()">Cadastrar Usuário</button>
+
+    <div id="div_result"></div>
+</body>
+<script>
+    let array_usuarios = [];
+    function cadastrar(){
+        let nome = ipt_nome.value;
+        let idade = Number(ipt_idade.value);
+        let cargo = ipt_cargo.value.toLowerCase();
+
+        let msg = '';
+
+        let usuario = {
+            nome,
+            idade,
+            cargo
+        }
+
+        if(usuario.cargo == 'administrador'){
+            usuario.acesso = 'total'
+        } else {
+            usuario.acesso = 'limitado'
+        }
+
+        array_usuarios.push(usuario);
+
+        for(let i = 0; i < array_usuarios.length; i++){
+            msg += `${i+ 1}. Usuário: ${array_usuarios[i].nome}, Cargo: ${array_usuarios[i].cargo}, Nivel de acesso: ${array_usuarios[i].acesso} <br>`
+        }
+
+        div_result.innerHTML = msg;
+    }
+</script>
+
+</html>

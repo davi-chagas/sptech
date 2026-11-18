@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercicio 12</title>
+</head>
+
+<body>
+    <h1>12. Catálogo de Filmes</h1>
+
+    <div>
+        <h1>Parte 1</h1>
+        <label for="ipt_nome">Nome Filme: </label>
+        <input type="text" id="ipt_nome"> <br>
+
+        <label for="ipt_genero">Genero: </label>
+        <input type="text" id="ipt_genero"> <br>
+
+        <button onclick="cadastrar()">Cadastrar</button>
+        <button onclick="listar()">Listar filmes</button>
+
+        <div id="div_result"></div>
+    </div>
+
+    <div>
+        <h1>Parte 2</h1>
+
+        <label for="ipt_comeco">Filtrar de: </label>
+        <input type="text" id="ipt_comeco"> <br>
+
+        <label for="ipt_fim">Até: </label>
+        <input type="text" id="ipt_fim"> <br>
+
+        <button onclick="filtrarFilmesPorRegistro()">Filtrar Filmes Por Registro</button>
+        <div id="div_result2"></div>
+    </div>
+
+    <div>
+        <h1>Parte 3</h1>
+
+        <label for="ipt_pesquisar_genero">Pesquisar genero: </label>
+        <input type="text" id="ipt_pesquisar_genero">
+
+        <button onclick="filtrarPorGenero()">Filtrar Filmes por Genero</button>
+
+        <div id="div_result3"></div>
+    </div>
+</body>
+<script>
+    let array_filmes = [];
+
+    function cadastrar() {
+        let nome = ipt_nome.value;
+        let genero = ipt_genero.value;
+
+        let filme = {
+            nome,
+            genero
+        }
+
+        array_filmes.push(filme);
+    }
+
+    function listar() {
+        let msg = '';
+        for (let i = array_filmes.length - 1; i >= 0; i--) {
+            msg += `${i + 1}. ${array_filmes[i].nome} - ${array_filmes[i].genero} <br>`
+        }
+
+        div_result.innerHTML = msg;
+    }
+
+    function filtrarFilmesPorRegistro() {
+        let comeco = Number(ipt_comeco.value);
+        let fim = Number(ipt_fim.value);
+        let msg = '';
+
+        for (let i = fim; i >= comeco; i--) {
+            msg += `${i}. ${array_filmes[i - 1].nome} - ${array_filmes[i - 1].genero} <br>`
+        }
+
+        div_result2.innerHTML = msg;
+    }
+
+    function filtrarPorGenero() {
+        let filtro = ipt_pesquisar_genero.value;
+        let msg = '';
+
+        for (let i = 0; i < array_filmes.length; i++) {
+            if (array_filmes[i].genero == filtro) {
+                msg += `${i + 1}. ${array_filmes[i].nome} - ${array_filmes[i].genero} <br>`
+            }
+        }
+
+        div_result3.innerHTML = msg;
+    }
+</script>
+
+</html>

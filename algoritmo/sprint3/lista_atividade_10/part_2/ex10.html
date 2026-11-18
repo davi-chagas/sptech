@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercicio 10</title>
+</head>
+
+<body>
+    <h1>10. Cadastro de Animais de Estimação</h1>
+
+    <div>
+        <h1>Parte 1</h1>
+        <label for="ipt_nome">Nome: </label>
+        <input type="text" id="ipt_nome"> <br>
+
+        <label for="ipt_especie">Especie: </label>
+        <input type="text" id="ipt_especie"> <br>
+
+        <button onclick="cadastrar()">Cadastrar Animal</button>
+        <button onclick="listar()">Listar Animais</button>
+
+        <div id="div_result"></div>
+    </div>
+
+    <div>
+        <h1>Parte 2</h1>
+
+        <label for="ipt_pesquisar">Pesquisar por especie: </label>
+        <input type="text" id="ipt_pesquisar">
+
+        <button onclick="filtrar()">Filtrar Animais</button>
+
+        <div id="div_result2"></div>
+    </div>
+</body>
+<script>
+    let array_animais = [];
+
+    function cadastrar() {
+        let nome = ipt_nome.value;
+        let especie = ipt_especie.value;
+
+        let animal = {
+            nome,
+            especie
+        }
+
+        array_animais.push(animal);
+    }
+
+    function listar() {
+        let msg = '';
+
+        for (let i = 0; i < array_animais.length; i++) {
+            msg += `${i + 1}. ${array_animais[i].nome} - ${array_animais[i].especie} <br>`
+        }
+
+        div_result.innerHTML = msg;
+    }
+
+    function filtrar() {
+        let filtro = ipt_pesquisar.value;
+        let msg = '';
+
+        for (let i = 0; i < array_animais.length; i++) {
+            if (array_animais[i].especie == filtro) {
+                msg += `${i + 1}. ${array_animais[i].nome} - ${array_animais[i].especie} <br>`
+            }
+        }
+
+        div_result2.innerHTML = msg;
+    }
+</script>
+
+</html>

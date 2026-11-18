@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercicio 11</title>
+</head>
+
+<body>
+    <h1>11. Agenda de Eventos</h1>
+
+    <div>
+        <h1>Parte 1</h1>
+        <label for="ipt_nome">Nome Evento: </label>
+        <input type="text" id="ipt_nome"> <br>
+
+        <label for="ipt_data">Data: </label>
+        <input type="text" id="ipt_data"> <br>
+
+        <label for="ipt_local">Local: </label>
+        <input type="text" id="ipt_local"> <br>
+
+        <button onclick="cadastrar()">Cadastrar Evento</button>
+        <button onclick="exibir()">Exibir Agenda</button>
+        <div id="div_result"></div>
+    </div>
+
+    <div>
+        <h1>Parte 2</h1>
+
+        <label for="ipt_comeco">Filtrar de: </label>
+        <input type="text" id="ipt_comeco"> <br>
+
+        <label for="ipt_fim">Até: </label>
+        <input type="text" id="ipt_fim"> <br>
+
+        <button onclick="filtrar()">Filtrar Agenda</button>
+
+        <div id="div_result2"></div>
+    </div>
+</body>
+<script>
+    let array_eventos = [];
+
+    function cadastrar() {
+        let nome = ipt_nome.value;
+        let data = ipt_data.value;
+        let local = ipt_local.value;
+
+        let evento = {
+            nome,
+            data,
+            local
+        }
+
+        array_eventos.push(evento);
+    }
+
+
+    function exibir() {
+        let msg = '';
+
+        for (let i = 0; i < array_eventos.length; i++) {
+            msg += `${i + 1}. ${array_eventos[i].nome} - ${array_eventos[i].data} - ${array_eventos[i].local} <br>`
+        }
+
+        div_result.innerHTML = msg;
+    }
+
+    function filtrar() {
+        let comeco = Number(ipt_comeco.value);
+        let fim = Number(ipt_fim.value);
+        let msg = '';
+
+        for (let i = comeco - 1; i < fim; i++) {
+            msg += `${i + 1}. ${array_eventos[i].nome} - ${array_eventos[i].data} - ${array_eventos[i].local} <br>`
+        }
+
+        div_result2.innerHTML = msg;
+    }
+</script>
+
+</html>

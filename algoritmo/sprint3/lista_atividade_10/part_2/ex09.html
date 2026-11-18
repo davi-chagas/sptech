@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercicio 09</title>
+</head>
+
+<body>
+    <h1>9. Catálogo de Cursos</h1>
+
+    <div>
+        <h1>Parte 1</h1>
+
+        <label for="ipt_nome">Nome Curso: </label>
+        <input type="text" id="ipt_nome">
+
+        <button onclick="cadastrar()">Cadastrar</button>
+        <button onclick="exibir()">Exibir Cursos</button>
+
+        <div id="div_result"></div>
+    </div>
+
+    <div>
+        <h1>Parte 2</h1>
+
+        <label for="ipt_comeco">Filtrar de: </label>
+        <input type="text" id="ipt_comeco"> <br>
+
+        <label for="ipt_fim">Até: </label>
+        <input type="text" id="ipt_fim"> <br>
+
+        <button onclick="filtrar()">Filtrar Cursos</button>
+        <div id="div_result2"></div>
+    </div>
+</body>
+<script>
+    let array_cursos = [];
+
+    function cadastrar() {
+        let nome = ipt_nome.value;
+
+        let curso = {
+            nome
+        }
+
+        array_cursos.push(curso);
+    }
+
+    function exibir() {
+        let msg = '';
+
+        msg = `Total de cursos cadastrados: ${array_cursos.length} <br> <br>`
+
+        for (let i = 0; i < array_cursos.length; i++) {
+            msg += `${i + 1} - ${array_cursos[i].nome} <br>`
+        }
+
+        div_result.innerHTML = msg;
+    }
+
+    function filtrar() {
+        let comeco = Number(ipt_comeco.value);
+        let fim = Number(ipt_fim.value);
+        let msg = '';
+
+        for (let i = comeco - 1; i < fim; i++) {
+            msg += `${i + 1} - ${array_cursos[i].nome} <br>`
+        }
+
+        div_result2.innerHTML = msg;
+    }
+</script>
+
+</html>

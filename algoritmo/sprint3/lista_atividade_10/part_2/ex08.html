@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercicio 08</title>
+</head>
+
+<body>
+    <h1>8. Registro de Despesas Mensais</h1>
+
+    <div>
+        <h1>Parte 1</h1>
+        <label for="ipt_nome">Nome despesa: </label>
+        <input type="text" id="ipt_nome"> <br>
+
+        <label for="ipt_valor">Valor despesa: </label>
+        <input type="text" id="ipt_valor"> <br>
+
+        <button onclick="cadastrar()">Cadastrar Despesa</button>
+        <button onclick="relatorio()">Resumo das despesas</button>
+        <div id="div_result"></div>
+    </div>
+
+    <div>
+        <h1>Parte 2</h1>
+        <select id="select_filtro">
+            <option value="acima">Acima</option>
+            <option value="abaixo">Abaixo</option>
+        </select>
+
+        <label for="ipt_filtro_valor">Filtro valor: </label>
+        <input type="text" id="ipt_filtro_valor">
+
+        <button onclick="filtrar()">Filtrar despesas</button>
+
+        <div id="div_result2"></div>
+    </div>
+</body>
+<script>
+    let array_despesa = [];
+
+    function cadastrar() {
+        let nome = ipt_nome.value;
+        let valor = Number(ipt_valor.value);
+
+        if (valor < 0) {
+            alert('Valor deve ser positivo')
+        } else {
+            let msg = '';
+
+            let despesa = {
+                nome,
+                valor
+            }
+
+            array_despesa.push(despesa);
+
+            msg = `Despesa de ${despesa.nome} cadastrada com sucesso!`
+
+            div_result.innerHTML = msg;
+
+        }
+    }
+
+    function relatorio() {
+        let msg = '';
+        let total_gasto = 0;
+
+        msg = `Você tem ${array_despesa.length} cadastradas: <br> <br>`
+
+        for (let i = 0; i < array_despesa.length; i++) {
+            msg += `${array_despesa[i].nome} - R$${array_despesa[i].valor} <br>`
+            total_gasto += array_despesa[i].valor;
+        }
+
+        msg += `Total gasto: R$${total_gasto}`
+
+        div_result.innerHTML = msg;
+
+    }
+
+    function filtrar() {
+        let valor_filtro = Number(ipt_filtro_valor.value);
+        let filtro = select_filtro.value;
+        let msg = '';
+
+        if (filtro == 'acima') {
+            for (let i = 0; i < array_despesa.length; i++) {
+                if (array_despesa[i].valor > valor_filtro) {
+                    msg += `${array_despesa[i].nome} - R$${array_despesa[i].valor} <br>`
+                }
+            }
+        } else {
+            for (let i = 0; i < array_despesa.length; i++) {
+                if (array_despesa[i].valor < valor_filtro) {
+                    msg += `${array_despesa[i].nome} - R$${array_despesa[i].valor} <br>`
+                }
+            }
+        }
+
+        div_result2.innerHTML = msg;
+    }
+</script>
+
+</html>

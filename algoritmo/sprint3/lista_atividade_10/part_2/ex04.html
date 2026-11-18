@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercicio 04</title>
+</head>
+
+<body>
+
+    <h1>4. Registro de Alimentos</h1>
+    <div>
+        <h1>Parte 1</h1>
+        <label for="ipt_nome">Nome: </label>
+        <input type="text" id="ipt_nome"> <br>
+
+        <label for="ipt_qtd">Quantidade: </label>
+        <input type="text" id="ipt_qtd"> <br>
+
+        <button onclick="cadastrar()">Cadastrar</button>
+        <button onclick="listar()">Atualiza Lista</button>
+        <div id="div_result"></div>
+    </div>
+
+    <div>
+        <h1>Parte 2</h1>
+
+        <select id="select_filtro">
+            <option value="acima">Acima</option>
+            <option value="abaixo">Abaixo</option>
+        </select>
+        <label for="ipt_pesquisar_qtd">Pesquise uma qtd: </label>
+        <input type="text" id="ipt_pesquisar_qtd">
+
+        <button onclick="filtrar()">Filtrar Alimentos</button>
+
+        <div id="div_result2"></div>
+    </div>
+</body>
+
+<script>
+
+    let array_alimentos = [];
+
+    function cadastrar() {
+        let nome = ipt_nome.value;
+        let qtd = Number(ipt_qtd.value);
+
+        if (nome.length < 3) {
+            alert('Nome precisa conter 3 letras')
+        } else if (qtd <= 0) {
+            alert('Quantidade precisa ser maior que 0')
+        } else {
+            let alimento = {
+                nome,
+                qtd
+            }
+
+            array_alimentos.push(alimento);
+            div_result.innerHTML = `Alimento ${alimento.nome} adicionado com sucesso!`
+        }
+    }
+
+    function listar() {
+        let msg = '';
+        msg = `Você tem ${array_alimentos.length} cadastrados: <br> <br>`
+
+        for (let i = 0; i < array_alimentos.length; i++) {
+            msg += `${array_alimentos[i].nome} - ${array_alimentos[i].qtd} unidades <br>`
+        }
+
+        div_result.innerHTML = msg;
+    }
+
+    function filtrar() {
+        let valor = Number(ipt_pesquisar_qtd.value);
+        let filtro = select_filtro.value;
+        let msg = '';
+
+        if (filtro == 'acima') {
+            for (let i = 0; i < array_alimentos.length; i++) {
+                if (array_alimentos[i].qtd > valor) {
+                    msg += `${array_alimentos[i].nome} - ${array_alimentos[i].qtd} unidades <br>`
+                }
+            }
+        } else {
+            for (let i = 0; i < array_alimentos.length; i++) {
+                if (array_alimentos[i].qtd < valor) {
+                    msg += `${array_alimentos[i].nome} - ${array_alimentos[i].qtd} unidades <br>`
+                }
+            }
+        }
+
+        div_result2.innerHTML = msg;
+
+
+    }
+</script>
+
+</html>

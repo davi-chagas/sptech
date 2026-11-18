@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercicio 07</title>
+</head>
+
+<body>
+    <h1>7. Biblioteca de Jogos de Tabuleiro</h1>
+
+    <div>
+        <h1>Parte 1</h1>
+        <label for="ipt_nome">Jogo tabuleiro: </label>
+        <input type="text" id="ipt_nome"> <br>
+
+        <label for="ipt_qtd_jogadores">Quantidade de jogadores: </label>
+        <input type="text" id="ipt_qtd_jogadores"> <br>
+
+        <button onclick="cadastrar()">Cadastrar Jogo</button>
+        <button onclick="listar()">Listar jogos</button>
+
+        <div id="div_result"></div>
+    </div>
+
+    <div>
+        <h1>Parte 2</h1>
+
+        <label for="ipt_filtro_qtd_jogadores">Filtre por qtd. jogadores: </label>
+        <input type="text" id="ipt_filtro_qtd_jogadores">
+
+        <button onclick="filtrar()">Filtrar por jogadores</button>
+        <div id="div_result2"></div>
+    </div>
+</body>
+<script>
+    let array_jogos = [];
+
+    function cadastrar() {
+        let nome = ipt_nome.value;
+        let qtd_jogadores = Number(ipt_qtd_jogadores.value);
+
+        let jogo = {
+            nome,
+            qtd_jogadores
+        }
+
+        array_jogos.push(jogo);
+    }
+
+    function listar() {
+        let msg = '';
+
+        msg = `Quantidade de jogos cadastrados: ${array_jogos.length} <br> <br>`
+
+        for (let i = 0; i < array_jogos.length; i++) {
+            msg += `${i + 1}. ${array_jogos[i].nome} - ${array_jogos[i].qtd_jogadores} <br>`
+        }
+
+        div_result.innerHTML = msg;
+    }
+
+    function filtrar() {
+        let filtro = ipt_filtro_qtd_jogadores.value;
+        let msg = '';
+
+        for (let i = 0; i < array_jogos.length; i++) {
+            if (array_jogos[i].qtd_jogadores == filtro) {
+                msg += `${array_jogos[i].nome} - ${array_jogos[i].qtd_jogadores} <br>`
+            }
+        }
+
+        div_result2.innerHTML = msg;
+    }
+</script>
+
+</html>

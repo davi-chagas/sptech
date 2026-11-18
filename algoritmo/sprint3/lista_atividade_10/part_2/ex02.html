@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercicio 02</title>
+</head>
+
+<body>
+    <h1>2. Registro de Produtos</h1>
+
+    <div>
+        <h1>Parte 1</h1>
+        <label for="ipt_nome">Nome produto: </label>
+        <input type="text" id="ipt_nome"> <br>
+
+        <label for="ipt_preco">Preço produto: </label>
+        <input type="text" id="ipt_preco"> <br>
+
+        <button onclick="cadastrar()">Cadastrar</button>
+        <button onclick="estoque()">Atualizar Estoque</button>
+
+        <div id="div_result"></div>
+    </div>
+
+    <div>
+        <h1>Parte 2</h1>
+
+        <select id="select_valor">
+            <option value="acima">Preços acima de</option>
+            <option value="abaixo">Preços abaixo de</option>
+        </select>
+
+        <label for="ipt_valor">Valor: </label>
+        <input type="text" id="ipt_valor"> <br>
+
+        <button onclick="filtrar()">Filtrar Produtos</button>
+
+        <div id="div_result2"></div>
+    </div>
+
+</body>
+<script>
+
+    let array_prod = [];
+
+    function cadastrar() {
+        let nome = ipt_nome.value;
+        let preco = Number(ipt_preco.value);
+
+        if (preco < 0) {
+            alert('Preço precisa ser positivo.')
+        } else if (nome.length < 3) {
+            alert('nome precisa conter 3 letras')
+        } else {
+            let produto = {
+                nome,
+                preco
+            }
+            array_prod.push(produto);
+            div_result.innerHTML = `${produto.nome} adicionado com sucesso!`
+        }
+    }
+
+    function estoque() {
+        let msg = '';
+        let valor_total = 0;
+
+        msg = `Você tem ${array_prod.length} produtos cadastrados no estoque: <br>`
+
+        for (let i = 0; i < array_prod.length; i++) {
+            msg += `${i + 1}. ${array_prod[i].nome} - R$${array_prod[i].preco} <br>`
+            valor_total += array_prod[i].preco;
+        }
+
+        msg += `Seu estoque vale R$${valor_total}`
+        div_result.innerHTML = msg;
+    }
+
+    function filtrar() {
+        let filtro = select_valor.value;
+        let valor = Number(ipt_valor.value);
+
+        let msg = '';
+
+        if (filtro == 'acima') {
+            for (let i = 0; i < array_prod.length; i++) {
+                if (array_prod[i].preco > valor) {
+                    msg += `${i + 1}. ${array_prod[i].nome} - R$${array_prod[i].preco} <br>`
+                }
+            }
+        } else if (filtro == 'abaixo') {
+            for (let i = 0; i < array_prod.length; i++) {
+                if (array_prod[i].preco < valor) {
+                    msg += `${i + 1}. ${array_prod[i].nome} - R$${array_prod[i].preco} <br>`
+                }
+            }
+        }
+
+        div_result2.innerHTML = msg;
+    }
+</script>
+
+</html>

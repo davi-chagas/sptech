@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercicio 01</title>
+</head>
+
+<body>
+    <h1>1. Caixa de Músicas</h1>
+
+    <div>
+        <h1>Parte 1</h1>
+        <label for="ipt_nome">Insira a música: </label>
+        <input type="text" id="ipt_nome">
+        <button onclick="cadastrar()">Cadastrar</button>
+        <button onclick="exibir()">Exibir</button>
+
+
+        <div id="div_result"></div>
+    </div>
+
+    <div>
+        <h1>Parte 2</h1>
+        <label for="ipt_comeco">De..</label>
+        <input type="text" id="ipt_comeco"> <br>
+
+        <label for="ipt_comeco">Até..</label>
+        <input type="text" id="ipt_fim">
+        <button onclick="filtrar()">Filtrar</button>
+
+        <div id="div_result2"></div>
+    </div>
+</body>
+<script>
+
+    let music_list = [];
+
+
+    function cadastrar() {
+        let nome = ipt_nome.value;
+        let musica = { nome: nome }
+        
+        music_list.push(musica);
+    }
+
+    function exibir() {
+        div_result.innerHTML = '';
+
+        for (let i = 0; i < music_list.length; i++) {
+            div_result.innerHTML += `${i + 1} - ${music_list[i].nome} <br>`;
+        }
+    }
+
+    function filtrar() {
+        let comeco = Number(ipt_comeco.value);
+        let fim = Number(ipt_fim.value);
+
+        div_result.innerHTML = '';
+
+        for (let i = comeco - 1; i < fim; i++) {
+            div_result2.innerHTML += `${i + 1} - ${music_list[i].nome} <br>`
+        }
+    }
+</script>
+
+</html>

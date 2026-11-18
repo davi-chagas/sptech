@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercicio 06</title>
+</head>
+
+<body>
+    <h1>6. Controle de Contatos</h1>
+
+    <div>
+        <h1>Parte 1</h1>
+        <label for="ipt_nome">Nome: </label>
+        <input type="text" id="ipt_nome"> <br>
+
+        <label for="ipt_telefone">Telefone: </label>
+        <input type="text" id="ipt_telefone">
+
+        <button onclick="cadastrar()">cadastrar contato</button>
+        <button onclick="exibir()">Exibir contatos</button>
+
+        <div id="div_result"></div>
+    </div>
+
+    <div>
+        <h1>Parte 2</h1>
+
+        <label for="ipt_comeco">Filtrar de: </label>
+        <input type="text" id="ipt_comeco"> <br>
+
+        <label for="ipt_fim">Até: </label>
+        <input type="text" id="ipt_fim"> <br>
+
+        <button onclick="filtrar()">Filtrar Contatos</button>
+
+        <div id="div_result2"></div>
+    </div>
+</body>
+<script>
+
+    let array_contatos = [];
+    function cadastrar() {
+        let nome = ipt_nome.value;
+        let telefone = ipt_telefone.value;
+
+        let contato = {
+            nome,
+            telefone
+        }
+
+        array_contatos.push(contato);
+
+    }
+
+    function exibir() {
+        let msg = '';
+
+        for (let i = 0; i < array_contatos.length; i++) {
+            msg += `${i + 1}. ${array_contatos[i].nome} - ${array_contatos[i].telefone} <br>`
+        }
+
+        div_result.innerHTML = msg;
+    }
+
+    function filtrar() {
+        let msg = '';
+        let comeco = Number(ipt_comeco.value);
+        let fim = Number(ipt_fim.value);
+
+        for (let i = comeco - 1; i < fim; i++) {
+            msg += `${i + 1}. ${array_contatos[i].nome} - ${array_contatos[i].telefone} <br>`
+        }
+
+        div_result2.innerHTML = msg;
+    }
+
+
+</script>
+
+</html>

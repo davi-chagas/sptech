@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercicio 03</title>
+</head>
+<body>
+    <h1>3. Catálogo de Jogos</h1>
+
+    <div>
+        <h1>Parte 1</h1>
+        <label for="ipt_nome">Nome jogo: </label>
+        <input type="text" id="ipt_nome"> 
+        
+        <button onclick="cadastrar()">Cadastrar</button>
+        <button onclick="listar()">Listar jogos</button>
+        
+        <div id="div_result"></div>
+    </div>
+    
+    <div>
+        <h1>Parte 2</h1>
+
+        <label for="ipt_comeco">De: </label>
+        <input type="text" id="ipt_comeco"> <br>
+
+        <label for="ipt_fim">Até: </label>
+        <input type="text" id="ipt_fim">
+
+        <button onclick="filtrar()">Filtrar Jogos</button>
+
+        <div id="div_result2"></div>
+    </div>
+</body>
+<script>
+
+    let array_jogos = [];
+
+    function cadastrar(){
+        let nome = ipt_nome.value;
+        let msg = '';
+
+        let jogo = {
+            nome
+        }
+
+        array_jogos.push(jogo)
+        msg = `Você já cadastrou ${array_jogos.length}`;
+        div_result.innerHTML = msg;
+    }
+    
+    function listar(){
+        let msg = '';
+        for(let i = array_jogos.length - 1; i >= 0; i--){
+            msg += `${i + 1}. ${array_jogos[i].nome} <br>`
+        }
+
+        div_result.innerHTML = msg;
+    }
+
+    function filtrar(){
+        let comeco = Number(ipt_comeco.value);
+        let fim = Number(ipt_fim.value);
+        let msg = '';
+
+        for(let i = fim; i >= comeco; i--){
+            msg += `${i}. ${array_jogos[i - 1].nome} <br>`
+        }
+
+        div_result2.innerHTML = msg;
+    }
+</script>
+</html>
