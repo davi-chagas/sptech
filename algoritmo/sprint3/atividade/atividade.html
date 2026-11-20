@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atividade Avaliativa 2</title>
+</head>
+
+<body>
+    <h1>Sprint 3 - Atividade Avaliativa -2 - Interestelar</h1>
+
+    <div>
+        <label for="ipt_nome">Nome Astronauta: </label>
+        <input type="text" id="ipt_nome"> <br>
+
+        <label for="ipt_planeta">Nome do Planeta: </label>
+        <input type="text" id="ipt_planeta"> <br>
+
+        <label for="ipt_tempo_relativo">Tempo Relativo: </label>
+        <input type="text" id="ipt_tempo_relativo"> <br>
+
+        <label for="ipt_qtd_dias">Quantidade Dias: </label>
+        <input type="text" id="ipt_qtd_dias"> <br>
+
+        <label for="ipt_qtd_horas">Quantidade horas: </label>
+        <input type="text" id="ipt_qtd_horas"> <br>
+
+        <label for="ipt_qtd_minutos">Quantidade minutos: </label>
+        <input type="text" id="ipt_qtd_minutos"> <br>
+
+        <button onclick="registrar()">Registrar Viagem</button>
+        <button onclick="listar()">Listar Viagens</button>
+
+        <div id="div_result"></div>
+    </div>
+</body>
+<script>
+
+    let array_viagens = [];
+
+    function registrar() {
+        let nome = ipt_nome.value;
+        let planeta = ipt_planeta.value;
+        let tempo_relativo = Number(ipt_tempo_relativo.value)
+        let qtd_dias = Number(ipt_qtd_dias.value);
+        let qtd_horas = Number(ipt_qtd_horas.value);
+        let qtd_minutos = Number(ipt_qtd_minutos.value);
+
+        if (nome == '' || planeta == '') {
+            alert('Nome e planeta devem ser preenchidos')
+        } else if (tempo_relativo % 1 != 0 || tempo_relativo < 0) {
+            alert('O tempo deve ser inteiro e maior que 0')
+        } else if (qtd_dias == '' && qtd_horas == '' && qtd_minutos == '') {
+            alert('Uma das três medidas de tempo devem ser preenchidas.')
+        } else {
+
+            let viagem = {
+                nome,
+                planeta,
+                tempo_relativo,
+                qtd_dias,
+                qtd_horas,
+                qtd_minutos
+            }
+
+            let minutos_dia = 1440;
+            let minutos_hora = 60;
+            let minutos_ano = 525600;
+            let tempo_total = ((minutos_dia * qtd_dias) + (minutos_hora * qtd_horas) + qtd_minutos) * tempo_relativo;
+
+            let quantidade_anos = tempo_total / minutos_ano;
+            viagem.qtd_anos = quantidade_anos.toFixed(0);
+            array_viagens.push(viagem);
+        }
+
+
+    }
+
+    function listar() {
+        let msg = '';
+        msg = `Foram Registradas ${array_viagens.length}, detalhadas a seguir: <br> <br>`
+
+        for (let i = 0; i < array_viagens.length; i++) {
+            msg += `<p>Viagem <b>${i + 1}</b>: <br>
+                    Astronaruta ${array_viagens[i].nome} ficou fora por pelo menos ${array_viagens[i].qtd_anos} Anos no tempo da terra. <br>
+                    A criança que nasceu quando ele saiu provavelmente está assim hoje:</p> <br>
+                            `
+            if (array_viagens[i].qtd_anos <= 13) {
+                msg += `<img src="13anos.png" alt="">`
+            } else if (array_viagens[i].qtd_anos <= 30) {
+                msg += `<img src="30anos.png" alt="">`
+            } else if (array_viagens[i].qtd_anos <= 65) {
+                msg += `<img src="65anos.png" alt="">`
+            } else if (array_viagens[i].qtd_anos <= 100) {
+                msg += `<img src="100anos.png" alt="">`
+            } else {
+                msg += `<img src="100anos-mais.png" alt="">`
+            }
+        }
+
+        div_result.innerHTML = msg;
+    }
+</script>
+
+</html>

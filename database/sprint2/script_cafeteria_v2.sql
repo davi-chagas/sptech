@@ -102,28 +102,27 @@ VALUES
 (2, '2026-09-10', 3, 6),
 (1, '2026-09-10', 5, 8);
 
-SELECT * FROM pedidos;
-
--- faturamento do produto por dia em uma semana
+-- faturamento do mes de setembro
 SELECT 
-p.id,
-p.nome,
-CONCAT('R$', p.preco * pedido.qtd_produtos )
-AS faturamento_produto_semanal,
-pedido.dt_pedido
-FROM produtos AS p
-JOIN pedidos AS pedido
-ON pedido.fk_produto = p.id
-WHERE dt_pedido BETWEEN '2026-09-01' AND '2026-09-08';
+    SUM(ped.qtd_produtos * prod.preco) AS faturamento_atual
+FROM pedidos AS ped
+INNER JOIN produtos AS prod
+    ON ped.fk_produto = prod.id
+WHERE MONTH(ped.dt_pedido) = 9
+  AND YEAR(ped.dt_pedido) = 2026;
 
--- quantidade de pedidos de cada produto por dia
+
+-- categoria mais vendida do mês de setembro
 SELECT 
-p.id,
-p.nome,
-pedido.qtd_produtos,
-pedido.dt_pedido
-FROM produtos AS p
-JOIN pedidos AS pedido
-ON pedido.fk_produto = p.id
-WHERE dt_pedido BETWEEN '2026-09-01' AND '2026-09-08';
-
+    cat.descricao AS categoria_mais_vendida,
+    SUM(ped.qtd_produtos) AS quantidade_vendida
+FROM pedidos AS ped
+INNER JOIN produtos AS prod
+    ON ped.fk_produto = prod.id
+INNER JOIN categoria AS cat
+    ON prod.fk_categoria = cat.id
+WHERE MONTH(ped.dt_pedido) = 9
+  AND YEAR(ped.dt_pedido) = 2026
+GROUP BY cat.id, cat.descricao
+ORDER BY quantidade_vendida DESC
+LIMIT 1;
