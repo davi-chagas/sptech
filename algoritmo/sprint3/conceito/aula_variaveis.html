@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Variaveis</title>
+</head>
+
+<body>
+    <button onclick="executar()">Executar</button>
+    <button onclick="executar2()">Executar 2</button>
+    <button onclick="executar3()">Executar 3</button>
+    <button onclick="executar4()">Executar 4</button>
+    <button onclick="executar5()">Executar 5</button>
+    <button onclick="executar6()">Executar 6</button>
+</body>
+<script>
+    function executar() {
+        // no JS temos de tipo de variáveis: let, var e const
+        let nome1 = 'JP';
+        var nome2 = 'Frizza'
+
+        // ambos os tipos de variáveis podemos trocar o valor
+        nome1 = 'Pedro';
+        nome2 = 'Lucas';
+
+        // o var deixa voce reria-lo dentro do mesmo escopo, mas o let não.
+        // let nome1 = 'Márcio';
+        var nome2 = 'JP II';
+
+        console.log('Let: ', nome1)
+        console.log('var: ', nome2)
+    }
+
+    function executar2() {
+        if (true) {
+            let numero1 = 20;
+            var numero2 = 50;
+
+            console.log('Let dentro do if: ', numero1)
+            console.log('var dentro do if: ', numero2)
+        }
+
+        // o var voce pode chamar fora do escopo em que ele foi criado
+        // console.log('Let fora do if: ', numero1);
+        console.log('var fora do if: ', numero2);
+
+    }
+
+    function executar3() {
+        // o var pode ser acessador antes de ser criado no codigo, mas o valor sempre sera undefined.
+        // let não deixa vc acessar antes de inicializar.
+        // console.log('let: ', exemplo1)
+        console.log('var: ', exemplo2)
+        let exemplo1 = 'Mamãe...';
+        var exemplo2 = '...eu te amo!';
+
+        // é recomendável sempre usar let
+    }
+
+    function executar4() {
+        // const significa constante, ou seja, vc define o valor uma vez e não pode mais alterar
+
+        const NOME = 'Brandão';
+
+        // const não pode ter o valor reatribuido
+        // NOME = 'Julia'
+        console.log('const: ', NOME);
+
+        // por boa pratica tudo se cria como const, e se precisar alterar o valor muda para let;
+    }
+
+    function executar5() {
+        // é permitido porque ele nao altera o endreço de mémoria
+        const vetor = ['Lucas', 'JP', 'Frizza'];
+        vetor.push('Julia');
+        console.log('const: ', vetor);
+    }
+
+    function executar6(){
+        const OBJETO = {};
+        // pode alterar propriedades dentro do objeto
+        OBJETO.nome = 'Matheus';
+
+        // não pode alterar o objeto da const;
+
+        console.log('const: ', OBJETO)
+    }
+</script>
+
+</html>
