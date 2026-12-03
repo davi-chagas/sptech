@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercicio 1</title>
+</head>
+<body>
+    <h1>1. Crie um programa o qual:  </h1>
+
+    <button onclick="sortear()">Sortear</button>
+
+    <div id="div_result"></div>
+</body>
+<script>
+    function sortear(){
+        let random = Math.random();
+
+        div_result.innerHTML = ''
+        div_result.innerHTML += `Numéro Sorteado: ${random.toFixed(2)} <br>`
+        if(random > 0.5){
+            div_result.innerHTML += 'Eu arrendondaria para 1'
+        } else {
+            div_result.innerHTML += 'Eu arredondaria para 0'
+        }
+    }
+</script>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercicio 02</title>
+</head>
+
+<body>
+    <h1>2. Crie um programa o qual: </h1>
+
+    <button onclick="sortear()">Sortear time</button>
+
+    <div id="div_result"></div>
+
+</body>
+<script>
+    function sortear() {
+        let random = Math.random();
+
+        if (random < 0.25) {
+            div_result.innerHTML = ' <img src="https://imgs.search.brave.com/pND23Mhgtbe5GFY16RFHvzm66ZT32CQ_XXrSlxJyDyU/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9sb2dv/ZGV0aW1lcy5jb20v/dGltZXMvc2FvLXBh/dWxvL2xvZ28tc2Fv/LXBhdWxvLTE1MzYu/cG5n" width=`150` alt="">'
+        } else if (random < 0.50) {
+            div_result.innerHTML = ' <img src="https://imgs.search.brave.com/iv5pc8jw1Wf5PV3NEgMHk6vQ6V4cudIaeUZEsSQuaBs/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9sb2dv/ZG93bmxvYWQub3Jn/L3dwLWNvbnRlbnQv/dXBsb2Fkcy8yMDE2/LzExL2NvcmludGhp/YW5zLWxvZ28tMDEu/cG5n" width=`150` alt="">'
+        } else if (random < 0.75) {
+            div_result.innerHTML = ' <img src="https://imgs.search.brave.com/M5DjwZAZ-ZyFuTR9yE0o7f90vAZ14Kh_oB5aTsrhhKs/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9sb2dv/ZGV0aW1lcy5jb20v/dGltZXMvcGFsbWVp/cmFzL2xvZ28tcGFs/bWVpcmFzLTE1MzYu/cG5n" width=`150` alt="">'
+        } else {
+            div_result.innerHTML = ' <img src="https://imgs.search.brave.com/vawZv3Ga13Cz0JcRqLp1H8W8TGGMQ-isVas_GqAZW2w/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9sb2dv/ZG93bmxvYWQub3Jn/L3dwLWNvbnRlbnQv/dXBsb2Fkcy8yMDE3/LzAyL3NhbnRvcy1s/b2dvLTAucG5n" alt="" width=`150`>'
+        }
+    }
+</script>
+
+</html>

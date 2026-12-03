@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    Digite a nota AC1:
+    <input type="text" id="ipt_n1"> <br>
+
+    Digite a nota AC2:
+    <input type="text" id="ipt_n2">
+
+    <button onclick="verificarNotas()">Verificar Notas</button>
+
+    <div id="div_msg"></div>
+</body>
+<script>
+
+    function verificarNotas() {
+        const notaAC1 = Number(ipt_n1.value);
+        const notaAC2 = Number(ipt_n2.value);
+
+        const notaEstaNoIntervaloIncorreto = notaAC1 < 0 || notaAC1 > 10 || notaAC2 < 0 || notaAC2 > 10;
+
+        if (notaEstaNoIntervaloIncorreto) {
+            alert('Algumas das notas está invalida!');
+            return;
+        }
+        const media = calcularMedia(notaAC1, notaAC2);
+        const mensagem = definirMensagem(media);
+
+        div_msg.innerHTML = `A média das duas ACs ficou: ${media} <br>
+            Sua nota é: ${mensagem}`;
+    }
+
+    function calcularMedia(nota1, nota2) {
+        // função recebe dois parametros e usa igual uma variavel;
+        return (nota1 + nota2) / 2;
+    }
+
+    function definirMensagem(media) {
+        if (media < 6) {
+            return 'vermelha'
+        } else if (media < 9) {
+            return 'verde'
+        } else {
+            return 'máxima'
+        }
+    }
+</script>
+
+</html>
